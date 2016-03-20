@@ -6,6 +6,28 @@
 <b>Evaluation</b>: For each algorithm, it runs on the same datasets that are generated randomly. The results are obtained by querying the 1 million queries for 1000 times, and finally taking the average.
 
 ##Performance comparison
+
+###Implemented Algorithms
+
+1. Linear probing
+
+2. Double hashing
+
+3. Quadratic hashing
+
+4. Hopscotch hashing
+
+5. Chaining
+
+6. Cuckoo hashing
+
+7. Dynamic perfect hashing
+
+8. d-left hashing
+
+###Results
 ![](https://github.com/mengxiang0811/GSoC15-perfect-hashing/blob/master/hash_performance.png)
+
+The above figure shows the performance of 6 different algorithms. As can be seen in the figure, the <b>hopscotch hashing</b> algorithm performs the best when the _loadfactor_ is less than 0.7. However, when the _loadfactor_ is >= 0.7, the <b>chained hashing</b> table performs a little bit better. However, the chained hash table may waste a lot of space as pointed out [here](http://opendatastructures.org/versions/edition-0.1e/ods-java/5_1_ChainedHashTable_Hashin.html). In addition, the <b>linear probing</b> performs well under all situations, and it's much easier to implement. For the other three algorithms, since they need to do hashing more than once for each request in expectation, so they are slower than the previous three as expected.
 
 Here, I expect dynamic perfect hashing is slower than Cuckoo hashing, since for each lookup, it must do hash functions twice, while cuckoo hashing needs at most twice.
